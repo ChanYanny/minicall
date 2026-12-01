@@ -1,0 +1,17 @@
+# 构建产物
+/bin/
+
+# Go 测试与覆盖率
+*.test
+*.out
+coverage.*
+coverage.html
+
+# 调试与临时文件
+*.log
+*.tmp
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
