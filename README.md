@@ -61,4 +61,4 @@ make run     # 以 QUESTION 变量作为问题运行
 
 ## License
 
-未指定。
+[MIT](LICENSE)
