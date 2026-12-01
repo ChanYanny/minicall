@@ -11,7 +11,7 @@
 
 ## 环境要求
 
-- Go 1.26+
+- Go 1.18+
 
 ## 配置
 
@@ -19,14 +19,14 @@
 
 | 变量 | 说明 | 示例 |
 | --- | --- | --- |
-| `LLM_BASE_URL` | OpenAI 兼容接口的基础地址（不含 `/chat/completions`） | `https://api.openai.com/v1` |
+| `LLM_BASE_URL` | OpenAI 兼容接口的基础地址（不含 `/chat/completions`） | `https://api.deepseek.com` |
 | `LLM_API_KEY` | 接口密钥 | `sk-...` |
-| `LLM_MODEL` | 使用的模型名称 | `gpt-4o-mini` |
+| `LLM_MODEL` | 使用的模型名称 | `deepseek-flash` |
 
 ```bash
-export LLM_BASE_URL="https://api.openai.com/v1"
+export LLM_BASE_URL="https://api.deepseek.com"
 export LLM_API_KEY="sk-..."
-export LLM_MODEL="gpt-4o-mini"
+export LLM_MODEL="deepseek-flash"
 ```
 
 ## 使用
@@ -55,7 +55,7 @@ internal/transport/  # HTTP 客户端与 RoundTripper
 
 ```bash
 make build   # 编译到 bin/minicall
-make test    # 运行测试（-race）
+make test    # 运行测试
 make run     # 以 QUESTION 变量作为问题运行
 ```
 
