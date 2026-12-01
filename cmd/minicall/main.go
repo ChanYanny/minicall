@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"os/signal"
@@ -26,6 +27,10 @@ func main() {
 	}
 
 	if err := runOnce(ctx, cfg, question); err != nil {
+		if errors.Is(err, context.Canceled) {
+			fmt.Fprintln(os.Stderr, "cancelled")
+			os.Exit(130)
+		}
 		fmt.Fprintf(os.Stderr, "Error running: %v\n", err)
 		os.Exit(1)
 	}

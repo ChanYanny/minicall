@@ -134,6 +134,9 @@ func callModel(ctx context.Context, client httpDoer, cfg Config, question string
 	}
 	result, err := llm.DecodeChatResponse(resp.Body)
 	if err != nil {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
 		return nil, fmt.Errorf("decode response: %w", err)
 	}
 	return result, nil
